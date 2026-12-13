@@ -26,3 +26,13 @@ print("\nModel Expectations:")
 print("  Input shape: [batch_size, 3, 224, 224]")
 print("  Input type: float32 tensor")
 print("  Output shape: [batch_size, 1000] (ImageNet classes)")
+
+total_params = sum(p.numel() for p in model.parameters())
+
+trainable_params = sum(
+    p.numel() for p in model.parameters()
+    if p.requires_grad
+)
+
+print("Total parameters:", total_params)
+print("Trainable parameters:", trainable_params)
